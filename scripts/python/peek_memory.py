@@ -5,7 +5,7 @@
 /proc/<pid>/mem을 읽는다. 부모 프로세스라서 sudo 없이 읽을 수 있다.
 
 사용법:
-  python3 peek_memory.py <실행 파일> [--global 이름] [--next 오프셋] [--find 문자열]
+  python3 peek_memory.py <실행 파일> [--send 명령] [--global 이름] [--next 오프셋] [--find 문자열]
 예:
   python3 peek_memory.py ~/ghidra-tutorial/binaries/ex06-customer/linux-x64/customer \
       --global head --next 0x20 --find HongGildong
@@ -58,12 +58,17 @@ def main():
     ap.add_argument("--global", dest="glob", help="값을 읽을 전역 포인터 변수 이름")
     ap.add_argument("--next", type=lambda s: int(s, 0), help="다음 노드 포인터의 오프셋")
     ap.add_argument("--size", type=lambda s: int(s, 0), default=0x28, help="노드마다 덤프할 바이트 수")
-    ap.add_argument("--find", help="힙에서 찾을 문자열")
+    ap.add_argument("--find", help="힙·스택·실행 파일 영역에서 찾을 문자열")
+    ap.add_argument("--send", action="append", default=[], help="관찰 전에 보낼 명령 (여러 번 지정 가능)")
     args = ap.parse_args()
 
     binary = os.path.abspath(args.binary)
     proc = subprocess.Popen([binary], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     wait_prompt(proc)                      # 프로그램이 입력을 기다리는 상태
+    for cmd in args.send:
+        proc.stdin.write(cmd.encode() + b"\n")
+        proc.stdin.flush()
+        print(wait_prompt(proc).decode(errors="replace").rstrip("> ").rstrip())
     regions = read_maps(proc.pid)
 
     print(f"== 메모리 지도 (pid {proc.pid}, 일부)")
