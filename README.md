@@ -10,7 +10,8 @@
 ghidra-tutorial/
 ├── binaries/    분석용 바이너리 (장별·빌드 조건별), SHA256SUMS, COMPILER.txt
 ├── answers/     원본 소스코드와 검증 테스트 (정답)
-├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트 (예정)
+├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트
+│   └── ghidra/  Headless용 Ghidra Script (8장부터)
 └── build/       Makefile (WSL2 Ubuntu에서 make -C build test)
 ```
 
