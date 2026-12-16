@@ -6,6 +6,6 @@ linux-x64-static (ex02 calc, 07장):
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU strip 2.42
 CFLAGS: -O0 -fno-stack-protector -Wall -static, strip 적용
 
-windows-x64 (ex01 hello, 09장):
+windows-x64 (ex01 hello 09장, ex04 shop 11장):
 x86_64-w64-mingw32-gcc (GCC) 13-win32, MinGW-w64 11.0.1 (Ubuntu 24.04 패키지)
 CFLAGS: -O0 -fno-stack-protector -Wall, 링크 옵션 -Wl,--no-insert-timestamp (헤더에 빌드 시각을 넣지 않음)

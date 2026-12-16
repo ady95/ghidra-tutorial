@@ -4,7 +4,7 @@
 #
 # 기본 빌드(linux-x64): 최적화 없음(-O0), 디버그 정보 없음, 심볼 유지.
 # static: 07장 실습용. calc를 정적 링크하고 심볼을 제거한 빌드(linux-x64-static).
-# windows: 09장 실습용. hello를 MinGW-w64로 빌드한 PE(windows-x64). 빌드 시각을 넣지 않아 해시가 재현된다.
+# windows: 09장·11장 실습용. hello와 shop을 MinGW-w64로 빌드한 PE(windows-x64). 빌드 시각을 넣지 않아 해시가 재현된다.
 # 12장에서 다루는 빌드 A~H 비교용 빌드는 이후 추가한다.
 
 CC      := gcc
@@ -33,10 +33,13 @@ static: $(OUT)/ex02-calculator/linux-x64-static/calc
 $(OUT)/ex02-calculator/linux-x64-static/calc: $(ROOT)/answers/ex02-calculator/calc.c
 	@mkdir -p $(@D) && $(CC) $(CFLAGS) -static -o $@ $< && strip $@
 
-windows: $(OUT)/ex01-hello/windows-x64/hello.exe
-	@cd $(OUT) && sha256sum ex01-hello/windows-x64/hello.exe
+windows: $(OUT)/ex01-hello/windows-x64/hello.exe $(OUT)/ex04-discount/windows-x64/shop.exe
+	@cd $(OUT) && sha256sum */windows-x64/*
 
 $(OUT)/ex01-hello/windows-x64/hello.exe: $(ROOT)/answers/ex01-hello/hello.c
+	@mkdir -p $(@D) && $(WINCC) $(CFLAGS) -Wl,--no-insert-timestamp -o $@ $<
+
+$(OUT)/ex04-discount/windows-x64/shop.exe: $(ROOT)/answers/ex04-discount/shop.c
 	@mkdir -p $(@D) && $(WINCC) $(CFLAGS) -Wl,--no-insert-timestamp -o $@ $<
 
 test:
