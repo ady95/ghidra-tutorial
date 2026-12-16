@@ -11,7 +11,8 @@ ghidra-tutorial/
 ├── binaries/    분석용 바이너리 (장별·빌드 조건별), SHA256SUMS, COMPILER.txt
 ├── answers/     원본 소스코드와 검증 테스트 (정답)
 ├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트
-│   └── ghidra/  Headless용 Ghidra Script (8장부터)
+│   ├── ghidra/  Headless용 Ghidra Script (8장부터)
+│   └── python/  실행 중인 프로그램 관찰 등 Python 도구 (10장부터)
 └── build/       Makefile (WSL2 Ubuntu에서 make -C build test)
 ```
 
@@ -19,7 +20,7 @@ ghidra-tutorial/
 
 ## 실습 예제
 
-현재 1~4단계 예제를 제공합니다. 나머지는 집필 진행에 맞춰 추가합니다.
+현재 1~4단계와 6단계 예제를 제공합니다(6단계 고객 정보 관리 프로그램은 10장과 18장에서 사용). 나머지는 집필 진행에 맞춰 추가합니다. 예제의 고객 데이터는 모두 가상입니다.
 
 기본 빌드는 `binaries/exNN-*/linux-x64/`에 있습니다. 2단계 계산기는 7장 실습용으로 정적 링크하고 심볼을 제거한 빌드(`linux-x64-static/`)도 함께 제공합니다. 1단계 Hello World는 9장 실습용으로 같은 소스를 MinGW-w64로 빌드한 Windows PE(`windows-x64/hello.exe`)도 제공합니다.
 

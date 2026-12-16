@@ -13,7 +13,7 @@ WINCC   := x86_64-w64-mingw32-gcc
 ROOT    := ..
 OUT     := $(ROOT)/binaries
 
-EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop
+EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop ex06-customer/customer
 
 all: $(foreach e,$(EXAMPLES),$(OUT)/$(dir $(e))linux-x64/$(notdir $(e)))
 	@cd $(OUT) && sha256sum */linux-x64*/* */windows-x64/* > SHA256SUMS
@@ -25,6 +25,7 @@ $(OUT)/%/linux-x64/hello: $(ROOT)/answers/%/hello.c ; @mkdir -p $(@D) && $(CC) $
 $(OUT)/%/linux-x64/calc:  $(ROOT)/answers/%/calc.c  ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/grade: $(ROOT)/answers/%/grade.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/shop:  $(ROOT)/answers/%/shop.c  ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
+$(OUT)/%/linux-x64/customer: $(ROOT)/answers/%/customer.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 
 static: $(OUT)/ex02-calculator/linux-x64-static/calc
 	@cd $(OUT) && sha256sum ex02-calculator/linux-x64-static/calc
