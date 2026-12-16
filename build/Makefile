@@ -4,17 +4,19 @@
 #
 # 기본 빌드(linux-x64): 최적화 없음(-O0), 디버그 정보 없음, 심볼 유지.
 # static: 07장 실습용. calc를 정적 링크하고 심볼을 제거한 빌드(linux-x64-static).
+# windows: 09장 실습용. hello를 MinGW-w64로 빌드한 PE(windows-x64). 빌드 시각을 넣지 않아 해시가 재현된다.
 # 12장에서 다루는 빌드 A~H 비교용 빌드는 이후 추가한다.
 
 CC      := gcc
 CFLAGS  := -O0 -fno-stack-protector -Wall
+WINCC   := x86_64-w64-mingw32-gcc
 ROOT    := ..
 OUT     := $(ROOT)/binaries
 
 EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop
 
 all: $(foreach e,$(EXAMPLES),$(OUT)/$(dir $(e))linux-x64/$(notdir $(e)))
-	@cd $(OUT) && sha256sum */linux-x64*/* > SHA256SUMS
+	@cd $(OUT) && sha256sum */linux-x64*/* */windows-x64/* > SHA256SUMS
 	@$(CC) --version | head -1 > $(OUT)/COMPILER.txt
 	@echo "CFLAGS: $(CFLAGS)" >> $(OUT)/COMPILER.txt
 	@cat $(OUT)/SHA256SUMS
@@ -30,10 +32,16 @@ static: $(OUT)/ex02-calculator/linux-x64-static/calc
 $(OUT)/ex02-calculator/linux-x64-static/calc: $(ROOT)/answers/ex02-calculator/calc.c
 	@mkdir -p $(@D) && $(CC) $(CFLAGS) -static -o $@ $< && strip $@
 
+windows: $(OUT)/ex01-hello/windows-x64/hello.exe
+	@cd $(OUT) && sha256sum ex01-hello/windows-x64/hello.exe
+
+$(OUT)/ex01-hello/windows-x64/hello.exe: $(ROOT)/answers/ex01-hello/hello.c
+	@mkdir -p $(@D) && $(WINCC) $(CFLAGS) -Wl,--no-insert-timestamp -o $@ $<
+
 test:
 	@sh $(ROOT)/answers/run_tests.sh
 
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static test clean
+.PHONY: all static windows test clean

@@ -21,7 +21,7 @@ ghidra-tutorial/
 
 현재 1~4단계 예제를 제공합니다. 나머지는 집필 진행에 맞춰 추가합니다.
 
-기본 빌드는 `binaries/exNN-*/linux-x64/`에 있습니다. 2단계 계산기는 7장 실습용으로 정적 링크하고 심볼을 제거한 빌드(`linux-x64-static/`)도 함께 제공합니다.
+기본 빌드는 `binaries/exNN-*/linux-x64/`에 있습니다. 2단계 계산기는 7장 실습용으로 정적 링크하고 심볼을 제거한 빌드(`linux-x64-static/`)도 함께 제공합니다. 1단계 Hello World는 9장 실습용으로 같은 소스를 MinGW-w64로 빌드한 Windows PE(`windows-x64/hello.exe`)도 제공합니다.
 
 | 단계 | 예제 | 핵심 개념 |
 |---:|---|---|
