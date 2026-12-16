@@ -4,19 +4,21 @@
 
 예제는 모두 저자가 직접 작성한 교육용 프로그램이며, 분석과 배포에 제한이 없습니다.
 
-## 저장소 구성 (예정)
+## 저장소 구성
 
 ```
 ghidra-tutorial/
-├── binaries/    분석용 바이너리 (장별·빌드 조건별)
+├── binaries/    분석용 바이너리 (장별·빌드 조건별), SHA256SUMS, COMPILER.txt
 ├── answers/     원본 소스코드와 검증 테스트 (정답)
-├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트
-└── build/       빌드 방법, 사용한 도구·버전·옵션, 파일 해시
+├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트 (예정)
+└── build/       Makefile (WSL2 Ubuntu에서 make -C build test)
 ```
 
 **정답을 먼저 보지 마세요.** 각 장의 "원본 소스코드 공개" 단계 전까지는 `binaries/`만 분석합니다. AI 에이전트에게 분석을 맡길 때도 `answers/` 폴더는 작업 범위에서 빼 주세요. 에이전트가 정답을 미리 읽으면 분석 연습이 되지 않습니다.
 
-## 실습 예제 (예정)
+## 실습 예제
+
+현재 1~4단계 예제를 제공합니다. 나머지는 집필 진행에 맞춰 추가합니다.
 
 | 단계 | 예제 | 핵심 개념 |
 |---:|---|---|
