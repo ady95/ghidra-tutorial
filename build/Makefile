@@ -3,6 +3,7 @@
 #       make -C build all    (소스에서 다시 빌드 — 컴파일러 버전이 다르면 해시가 달라질 수 있음)
 #
 # 기본 빌드(linux-x64): 최적화 없음(-O0), 디버그 정보 없음, 심볼 유지.
+# static: 07장 실습용. calc를 정적 링크하고 심볼을 제거한 빌드(linux-x64-static).
 # 12장에서 다루는 빌드 A~H 비교용 빌드는 이후 추가한다.
 
 CC      := gcc
@@ -23,10 +24,16 @@ $(OUT)/%/linux-x64/calc:  $(ROOT)/answers/%/calc.c  ; @mkdir -p $(@D) && $(CC) $
 $(OUT)/%/linux-x64/grade: $(ROOT)/answers/%/grade.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/shop:  $(ROOT)/answers/%/shop.c  ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 
+static: $(OUT)/ex02-calculator/linux-x64-static/calc
+	@cd $(OUT) && sha256sum ex02-calculator/linux-x64-static/calc
+
+$(OUT)/ex02-calculator/linux-x64-static/calc: $(ROOT)/answers/ex02-calculator/calc.c
+	@mkdir -p $(@D) && $(CC) $(CFLAGS) -static -o $@ $< && strip $@
+
 test:
 	@sh $(ROOT)/answers/run_tests.sh
 
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all test clean
+.PHONY: all static test clean
