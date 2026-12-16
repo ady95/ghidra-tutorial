@@ -35,5 +35,5 @@ ghidra-tutorial/
 
 ## 실습 환경
 
-- Windows 11 + WSL2 Ubuntu, x86-64
-- Ghidra, Claude Code, REA(MCP)
+- Windows 11 + WSL2 Ubuntu 24.04, x86-64
+- Ghidra 12.2 (JDK 25), REA 7.1.0, Claude Code
