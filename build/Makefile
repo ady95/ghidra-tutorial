@@ -14,7 +14,7 @@ OUT     := $(ROOT)/binaries
 EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop
 
 all: $(foreach e,$(EXAMPLES),$(OUT)/$(dir $(e))linux-x64/$(notdir $(e)))
-	@cd $(OUT) && sha256sum */linux-x64/* > SHA256SUMS
+	@cd $(OUT) && sha256sum */linux-x64*/* > SHA256SUMS
 	@$(CC) --version | head -1 > $(OUT)/COMPILER.txt
 	@echo "CFLAGS: $(CFLAGS)" >> $(OUT)/COMPILER.txt
 	@cat $(OUT)/SHA256SUMS
