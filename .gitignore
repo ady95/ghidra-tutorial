@@ -1,0 +1,14 @@
+# Ghidra 프로젝트·분석 산출물
+*.gpr
+*.rep/
+*.lock
+*.lock~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
