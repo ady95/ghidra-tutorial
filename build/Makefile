@@ -5,7 +5,8 @@
 # 기본 빌드(linux-x64): 최적화 없음(-O0), 디버그 정보 없음, 심볼 유지.
 # static: 07장 실습용. calc를 정적 링크하고 심볼을 제거한 빌드(linux-x64-static).
 # windows: 09장·11장 실습용. hello와 shop을 MinGW-w64로 빌드한 PE(windows-x64). 빌드 시각을 넣지 않아 해시가 재현된다.
-# 12장에서 다루는 빌드 A~H 비교용 빌드는 이후 추가한다.
+# builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
+#         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
 
 CC      := gcc
 CFLAGS  := -O0 -fno-stack-protector -Wall
@@ -16,7 +17,7 @@ OUT     := $(ROOT)/binaries
 EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop ex06-customer/customer
 
 all: $(foreach e,$(EXAMPLES),$(OUT)/$(dir $(e))linux-x64/$(notdir $(e)))
-	@cd $(OUT) && sha256sum */linux-x64*/* */windows-x64/* > SHA256SUMS
+	@cd $(OUT) && sha256sum */linux-x64*/* */windows-x64/* ex11-builds/*/* > SHA256SUMS
 	@$(CC) --version | head -1 > $(OUT)/COMPILER.txt
 	@echo "CFLAGS: $(CFLAGS)" >> $(OUT)/COMPILER.txt
 	@cat $(OUT)/SHA256SUMS
@@ -42,10 +43,24 @@ $(OUT)/ex01-hello/windows-x64/hello.exe: $(ROOT)/answers/ex01-hello/hello.c
 $(OUT)/ex04-discount/windows-x64/shop.exe: $(ROOT)/answers/ex04-discount/shop.c
 	@mkdir -p $(@D) && $(WINCC) $(CFLAGS) -Wl,--no-insert-timestamp -o $@ $<
 
+SHOP := $(ROOT)/answers/ex04-discount/shop.c
+B11  := $(OUT)/ex11-builds
+ARMCC := aarch64-linux-gnu-gcc
+
+builds: $(SHOP)
+	@mkdir -p $(B11)/A-O0-g $(B11)/B-O0 $(B11)/C-O0-strip $(B11)/D-O2 $(B11)/E-O3 $(B11)/H-arm64-O0
+	$(CC) $(CFLAGS) -g -o $(B11)/A-O0-g/shop $(SHOP)
+	$(CC) $(CFLAGS) -o $(B11)/B-O0/shop $(SHOP)
+	cp $(B11)/B-O0/shop $(B11)/C-O0-strip/shop && strip $(B11)/C-O0-strip/shop
+	$(CC) $(filter-out -O0,$(CFLAGS)) -O2 -o $(B11)/D-O2/shop $(SHOP)
+	$(CC) $(filter-out -O0,$(CFLAGS)) -O3 -o $(B11)/E-O3/shop $(SHOP)
+	$(ARMCC) $(CFLAGS) -o $(B11)/H-arm64-O0/shop $(SHOP)
+	@cd $(OUT) && sha256sum ex11-builds/*/*
+
 test:
 	@sh $(ROOT)/answers/run_tests.sh
 
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static windows test clean
+.PHONY: all static windows builds test clean

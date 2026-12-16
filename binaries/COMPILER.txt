@@ -9,3 +9,14 @@ CFLAGS: -O0 -fno-stack-protector -Wall -static, strip 적용
 windows-x64 (ex01 hello 09장, ex04 shop 11장):
 x86_64-w64-mingw32-gcc (GCC) 13-win32, MinGW-w64 11.0.1 (Ubuntu 24.04 패키지)
 CFLAGS: -O0 -fno-stack-protector -Wall, 링크 옵션 -Wl,--no-insert-timestamp (헤더에 빌드 시각을 넣지 않음)
+
+ex11-builds (ex04 shop.c, 12장 빌드 비교):
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU strip 2.42
+공통: -fno-stack-protector -Wall, 소스 경로 ../answers/ex04-discount/shop.c (build 폴더에서 make builds)
+A-O0-g      -O0 -g          디버그 정보 포함
+B-O0        -O0             디버그 정보 없음, 심볼 유지 (G: Linux x64 기준 빌드)
+C-O0-strip  B를 strip        심볼 제거
+D-O2        -O2
+E-O3        -O3
+H-arm64-O0  -O0, AArch64    ARM64 Linux (x86-64 WSL에서는 실행하지 않음)
+F(Windows x64)는 ex04-discount/windows-x64/shop.exe를 쓴다.

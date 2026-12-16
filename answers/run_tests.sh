@@ -43,5 +43,10 @@ check_in $U "1002 KimCheolsu        1500 S" "find KimCheolsu\n"
 check_in $U "not found: Nobody" "find Nobody\n"
 check_in $U "1004 ABCDEFGHIJKLMNO     10 B" "add ABCDEFGHIJKLMNOPQRST 10\n"
 check_in $U "cannot add: list is full" "add A 1\nadd B 1\nadd C 1\nadd D 1\nadd E 1\nadd F 1\n"
+# 12장 빌드 비교 세트: 빌드 조건이 달라도 업무 규칙은 같아야 한다 (H-arm64는 x86-64에서 실행 불가라 제외)
+for b in A-O0-g B-O0 C-O0-strip D-O2 E-O3; do
+    check ex11-builds/$b/shop "rate     : 7%" 50000 member
+    check ex11-builds/$b/shop "rate     : 5%" 100000
+done
 echo "passed: $pass, failed: $fail"
 [ "$fail" -eq 0 ]
