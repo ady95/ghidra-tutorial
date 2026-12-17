@@ -16,7 +16,7 @@ check_in() {
 H=ex01-hello/linux-x64/hello; C=ex02-calculator/linux-x64/calc
 G=ex03-grade/linux-x64/grade;  S=ex04-discount/linux-x64/shop
 U=ex06-customer/linux-x64/customer
-T=ex10-settlement/linux-x64-strip/settle
+T=ex10-settlement/linux-x64-strip/settle; T2=ex10-settlement/linux-x64-strip-v2/settle
 V=ex07-viewer/linux-x64/catview; VS=ex07-viewer/samples
 L=ex09-library/linux-x64/libpoint.so; LP=../answers/ex09-library/check_point.py
 F=ex08-filter/linux-x64/imgfilter; FS=ex08-filter/samples; FO=${TMPDIR:-/tmp}/imgfilter_test.pgm
@@ -59,6 +59,15 @@ check $T "fee      : 300" 50000 bank silver
 check $T "invalid amount" abc card
 check $T "amount out of range" 0 card
 check $T "unknown payment method" 5000 cash
+# 25장 2.0: 바뀐 규칙
+check $T2 "rate     : 0%" 50000 card
+check $T2 "rate     : 3%" 50001 card
+check $T2 "fee      : 1067" 50001 card
+check $T2 "settle   : 47430" 50001 card
+check $T2 "rate     : 7%" 299999 card gold
+check $T2 "discount : 20000" 300000 card gold
+check $T2 "rate     : 7%" 300000 point gold
+check $T2 "fee      : 100" 3000 card
 check_in $U "1004 ParkMinji          999 B" "add ParkMinji 999\n"
 check_in $U "1002 KimCheolsu        1500 S" "find KimCheolsu\n"
 check_in $U "not found: Nobody" "find Nobody\n"

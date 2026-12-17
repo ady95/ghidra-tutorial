@@ -25,6 +25,10 @@ linux-x64-strip (ex10 settle, 21장):
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU strip 2.42
 CFLAGS: -O0 -fno-stack-protector -Wall, strip 적용 (make -C build settle)
 
+linux-x64-strip-v2 (ex10 settle 2.0, 25장):
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU strip 2.42
+CFLAGS: -O0 -fno-stack-protector -Wall, strip 적용 (make -C build settle2, 소스 answers/ex10-settlement/settle_v2.c)
+
 linux-x64 (ex07 catview, 22장):
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 CFLAGS: -O0 -fno-stack-protector -Wall, 심볼 유지 (make -C build viewer)

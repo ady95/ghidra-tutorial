@@ -10,6 +10,7 @@
 # library: 24장 실습용. 회원 포인트 라이브러리(ex09-library)를 공유 라이브러리로 빌드. 내부 함수는 숨기고 strip.
 #          linux-x64/libpoint.so(-fvisibility=hidden, SONAME libpoint.so.2), windows-x64/point.dll(MinGW-w64).
 # settle: 21장 실습용. 매출 정산 프로그램(ex10-settlement)을 심볼을 제거해 빌드(linux-x64-strip).
+# settle2: 25장 실습용. 업무 규칙을 바꾼 매출 정산 프로그램 2.0(settle_v2.c)을 같은 방식으로 빌드(linux-x64-strip-v2).
 # builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
 #         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
 
@@ -63,6 +64,12 @@ $(OUT)/ex02-calculator/linux-x64-static/calc: $(ROOT)/answers/ex02-calculator/ca
 settle: $(OUT)/ex10-settlement/linux-x64-strip/settle
 	@cd $(OUT) && sha256sum ex10-settlement/linux-x64-strip/settle
 
+settle2: $(OUT)/ex10-settlement/linux-x64-strip-v2/settle
+	@cd $(OUT) && sha256sum ex10-settlement/linux-x64-strip-v2/settle
+
+$(OUT)/ex10-settlement/linux-x64-strip-v2/settle: $(ROOT)/answers/ex10-settlement/settle_v2.c
+	@mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $< && strip $@
+
 $(OUT)/ex10-settlement/linux-x64-strip/settle: $(ROOT)/answers/ex10-settlement/settle.c
 	@mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $< && strip $@
 
@@ -95,4 +102,4 @@ test:
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static viewer filter library settle windows builds test clean
+.PHONY: all static viewer filter library settle settle2 windows builds test clean
