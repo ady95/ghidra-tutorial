@@ -5,6 +5,7 @@
 # 기본 빌드(linux-x64): 최적화 없음(-O0), 디버그 정보 없음, 심볼 유지.
 # static: 07장 실습용. calc를 정적 링크하고 심볼을 제거한 빌드(linux-x64-static).
 # windows: 09장·11장 실습용. hello와 shop을 MinGW-w64로 빌드한 PE(windows-x64). 빌드 시각을 넣지 않아 해시가 재현된다.
+# viewer: 22장 실습용. 상품 카탈로그 뷰어(ex07-viewer)와 샘플 파일(samples/*.cat, answers/ex07-viewer/mkcat.py로 생성).
 # settle: 21장 실습용. 매출 정산 프로그램(ex10-settlement)을 심볼을 제거해 빌드(linux-x64-strip).
 # builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
 #         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
@@ -15,7 +16,7 @@ WINCC   := x86_64-w64-mingw32-gcc
 ROOT    := ..
 OUT     := $(ROOT)/binaries
 
-EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop ex06-customer/customer
+EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop ex06-customer/customer ex07-viewer/catview
 
 all: $(foreach e,$(EXAMPLES),$(OUT)/$(dir $(e))linux-x64/$(notdir $(e)))
 	@cd $(OUT) && sha256sum */linux-x64*/* */windows-x64/* ex11-builds/*/* > SHA256SUMS
@@ -28,6 +29,11 @@ $(OUT)/%/linux-x64/calc:  $(ROOT)/answers/%/calc.c  ; @mkdir -p $(@D) && $(CC) $
 $(OUT)/%/linux-x64/grade: $(ROOT)/answers/%/grade.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/shop:  $(ROOT)/answers/%/shop.c  ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/customer: $(ROOT)/answers/%/customer.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
+$(OUT)/%/linux-x64/catview: $(ROOT)/answers/%/catview.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
+
+viewer: $(OUT)/ex07-viewer/linux-x64/catview
+	python3 $(ROOT)/answers/ex07-viewer/mkcat.py $(OUT)/ex07-viewer/samples
+	@cd $(OUT) && sha256sum ex07-viewer/linux-x64/catview ex07-viewer/samples/*
 
 static: $(OUT)/ex02-calculator/linux-x64-static/calc
 	@cd $(OUT) && sha256sum ex02-calculator/linux-x64-static/calc
@@ -70,4 +76,4 @@ test:
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static settle windows builds test clean
+.PHONY: all static viewer settle windows builds test clean

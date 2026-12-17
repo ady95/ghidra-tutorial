@@ -17,6 +17,7 @@ H=ex01-hello/linux-x64/hello; C=ex02-calculator/linux-x64/calc
 G=ex03-grade/linux-x64/grade;  S=ex04-discount/linux-x64/shop
 U=ex06-customer/linux-x64/customer
 T=ex10-settlement/linux-x64-strip/settle
+V=ex07-viewer/linux-x64/catview; VS=ex07-viewer/samples
 check $H "Hello, Ghidra!"
 check $H "Hello, WSL!" WSL
 check $C "Result: 42" 12 + 30
@@ -61,5 +62,12 @@ for b in A-O0-g B-O0 C-O0-strip D-O2 E-O3; do
     check ex11-builds/$b/shop "rate     : 7%" 50000 member
     check ex11-builds/$b/shop "rate     : 5%" 100000
 done
+check $V "title   : WINTER SALE 2026" $VS/winter.cat
+check $V "[4] id=1004 etc     12345 sale=11106  겨울 담요" $VS/winter.cat
+check $V "total   : 40206" $VS/winter.cat
+check $V "total   : 25290" $VS/spring.cat
+check $V "Usage:"
+check $V "Error: cannot open" $VS/none.cat
+check $V "Error: not a catalog file" $V
 echo "passed: $pass, failed: $fail"
 [ "$fail" -eq 0 ]
