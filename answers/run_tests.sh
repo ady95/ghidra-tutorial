@@ -16,6 +16,7 @@ check_in() {
 H=ex01-hello/linux-x64/hello; C=ex02-calculator/linux-x64/calc
 G=ex03-grade/linux-x64/grade;  S=ex04-discount/linux-x64/shop
 U=ex06-customer/linux-x64/customer
+T=ex10-settlement/linux-x64-strip/settle
 check $H "Hello, Ghidra!"
 check $H "Hello, WSL!" WSL
 check $C "Result: 42" 12 + 30
@@ -38,6 +39,18 @@ check $S "discount : 2999" 59999
 check_in $U "3 customers" "list\nquit\n"
 check_in $U "1001 HongGildong       7200 G" "list\n"
 check_in $U "1004 ParkMinji         5000 G" "add ParkMinji 5000\n"
+check $T "rate     : 0%" 49999 card
+check $T "rate     : 3%" 50000 card
+check $T "fee      : 1213" 50000 card
+check $T "rate     : 7%" 100000 card gold
+check $T "discount : 9999" 142857 card gold
+check $T "discount : 10000" 142858 card gold
+check $T "rate     : 5%" 100000 point gold
+check $T "fee      : 100" 3000 card
+check $T "fee      : 300" 50000 bank silver
+check $T "invalid amount" abc card
+check $T "amount out of range" 0 card
+check $T "unknown payment method" 5000 cash
 check_in $U "1004 ParkMinji          999 B" "add ParkMinji 999\n"
 check_in $U "1002 KimCheolsu        1500 S" "find KimCheolsu\n"
 check_in $U "not found: Nobody" "find Nobody\n"

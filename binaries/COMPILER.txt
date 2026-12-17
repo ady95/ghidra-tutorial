@@ -20,3 +20,7 @@ D-O2        -O2
 E-O3        -O3
 H-arm64-O0  -O0, AArch64    ARM64 Linux (x86-64 WSL에서는 실행하지 않음)
 F(Windows x64)는 ex04-discount/windows-x64/shop.exe를 쓴다.
+
+linux-x64-strip (ex10 settle, 21장):
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU strip 2.42
+CFLAGS: -O0 -fno-stack-protector -Wall, strip 적용 (make -C build settle)

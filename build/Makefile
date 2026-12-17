@@ -5,6 +5,7 @@
 # 기본 빌드(linux-x64): 최적화 없음(-O0), 디버그 정보 없음, 심볼 유지.
 # static: 07장 실습용. calc를 정적 링크하고 심볼을 제거한 빌드(linux-x64-static).
 # windows: 09장·11장 실습용. hello와 shop을 MinGW-w64로 빌드한 PE(windows-x64). 빌드 시각을 넣지 않아 해시가 재현된다.
+# settle: 21장 실습용. 매출 정산 프로그램(ex10-settlement)을 심볼을 제거해 빌드(linux-x64-strip).
 # builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
 #         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
 
@@ -33,6 +34,12 @@ static: $(OUT)/ex02-calculator/linux-x64-static/calc
 
 $(OUT)/ex02-calculator/linux-x64-static/calc: $(ROOT)/answers/ex02-calculator/calc.c
 	@mkdir -p $(@D) && $(CC) $(CFLAGS) -static -o $@ $< && strip $@
+
+settle: $(OUT)/ex10-settlement/linux-x64-strip/settle
+	@cd $(OUT) && sha256sum ex10-settlement/linux-x64-strip/settle
+
+$(OUT)/ex10-settlement/linux-x64-strip/settle: $(ROOT)/answers/ex10-settlement/settle.c
+	@mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $< && strip $@
 
 windows: $(OUT)/ex01-hello/windows-x64/hello.exe $(OUT)/ex04-discount/windows-x64/shop.exe
 	@cd $(OUT) && sha256sum */windows-x64/*
@@ -63,4 +70,4 @@ test:
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static windows builds test clean
+.PHONY: all static settle windows builds test clean
