@@ -34,3 +34,9 @@ linux-x64 (ex08 imgfilter, 23장):
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 CFLAGS: -O0 -fno-stack-protector -Wall, 심볼 유지 (make -C build filter)
 samples/*.pgm: answers/ex08-filter/mkpgm.py (Python 3.12)로 생성
+
+ex09-library (24장): make -C build library
+linux-x64/libpoint.so: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU strip 2.42
+  CFLAGS: -O0 -fno-stack-protector -Wall -fPIC -shared -fvisibility=hidden, -Wl,-soname,libpoint.so.2, strip --strip-unneeded
+windows-x64/point.dll: x86_64-w64-mingw32-gcc (GCC) 13-win32, MinGW-w64 11.0.1
+  CFLAGS: -O0 -fno-stack-protector -Wall -shared, -Wl,--no-insert-timestamp, -s

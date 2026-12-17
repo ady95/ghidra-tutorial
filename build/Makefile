@@ -7,6 +7,8 @@
 # windows: 09장·11장 실습용. hello와 shop을 MinGW-w64로 빌드한 PE(windows-x64). 빌드 시각을 넣지 않아 해시가 재현된다.
 # viewer: 22장 실습용. 상품 카탈로그 뷰어(ex07-viewer)와 샘플 파일(samples/*.cat, answers/ex07-viewer/mkcat.py로 생성).
 # filter: 23장 실습용. 흑백 이미지 필터(ex08-filter)와 샘플 PGM(samples/*.pgm, answers/ex08-filter/mkpgm.py로 생성).
+# library: 24장 실습용. 회원 포인트 라이브러리(ex09-library)를 공유 라이브러리로 빌드. 내부 함수는 숨기고 strip.
+#          linux-x64/libpoint.so(-fvisibility=hidden, SONAME libpoint.so.2), windows-x64/point.dll(MinGW-w64).
 # settle: 21장 실습용. 매출 정산 프로그램(ex10-settlement)을 심볼을 제거해 빌드(linux-x64-strip).
 # builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
 #         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
@@ -40,6 +42,17 @@ viewer: $(OUT)/ex07-viewer/linux-x64/catview
 filter: $(OUT)/ex08-filter/linux-x64/imgfilter
 	python3 $(ROOT)/answers/ex08-filter/mkpgm.py $(OUT)/ex08-filter/samples
 	@cd $(OUT) && sha256sum ex08-filter/linux-x64/imgfilter ex08-filter/samples/*
+
+LIBSRC := $(ROOT)/answers/ex09-library/point.c
+
+library: $(OUT)/ex09-library/linux-x64/libpoint.so $(OUT)/ex09-library/windows-x64/point.dll
+	@cd $(OUT) && sha256sum ex09-library/*/*
+
+$(OUT)/ex09-library/linux-x64/libpoint.so: $(LIBSRC) $(ROOT)/answers/ex09-library/point.h
+	@mkdir -p $(@D) && $(CC) $(CFLAGS) -fPIC -shared -fvisibility=hidden -Wl,-soname,libpoint.so.2 -o $@ $(LIBSRC) && strip --strip-unneeded $@
+
+$(OUT)/ex09-library/windows-x64/point.dll: $(LIBSRC) $(ROOT)/answers/ex09-library/point.h
+	@mkdir -p $(@D) && $(WINCC) $(CFLAGS) -shared -Wl,--no-insert-timestamp -s -o $@ $(LIBSRC)
 
 static: $(OUT)/ex02-calculator/linux-x64-static/calc
 	@cd $(OUT) && sha256sum ex02-calculator/linux-x64-static/calc
@@ -82,4 +95,4 @@ test:
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static viewer filter settle windows builds test clean
+.PHONY: all static viewer filter library settle windows builds test clean

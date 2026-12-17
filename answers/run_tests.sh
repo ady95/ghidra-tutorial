@@ -18,6 +18,7 @@ G=ex03-grade/linux-x64/grade;  S=ex04-discount/linux-x64/shop
 U=ex06-customer/linux-x64/customer
 T=ex10-settlement/linux-x64-strip/settle
 V=ex07-viewer/linux-x64/catview; VS=ex07-viewer/samples
+L=ex09-library/linux-x64/libpoint.so; LP=../answers/ex09-library/check_point.py
 F=ex08-filter/linux-x64/imgfilter; FS=ex08-filter/samples; FO=${TMPDIR:-/tmp}/imgfilter_test.pgm
 # 출력 이미지의 바이트 하나를 확인: <파일> <오프셋> <기대값>
 check_px() {
@@ -86,5 +87,10 @@ check $F "unknown operation" $FS/scene.pgm $FO sharpen
 check $F "not a P5 PGM file" $V $FO invert
 check $F "Usage:"
 rm -f $FO
+# 24장 라이브러리: 정답 헤더대로 ctypes로 불러 확인
+for e in "version 2.3.1" "earn 123456 -> 2469" "earn 10000000 -> 50000" "redeem 105 -> -2" \
+         "balance -> 50009" "format -> 18 M1001 GOLD 50,009P" "strerror 7 -> unknown error"; do
+    check python3 "$e" $LP $L
+done
 echo "passed: $pass, failed: $fail"
 [ "$fail" -eq 0 ]
