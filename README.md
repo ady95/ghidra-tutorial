@@ -61,6 +61,25 @@ ghidra-tutorial/
 | 11 | 같은 프로그램의 여러 빌드 | 컴파일러 최적화 |
 | 12 | 레거시 업무 시스템 | 종합 분석과 현대화 |
 
+## 스크립트 (26장부터)
+
+`scripts/ghidra/`의 Ghidra Script는 Script Manager(GUI)와 Headless 양쪽에서 실행할 수 있습니다. GUI에서 쓰려면 파일을 `~/ghidra_scripts`에 복사하거나 Script Manager의 Script Directories에 이 폴더를 추가합니다.
+
+| 파일 | 장 | 용도 |
+|---|---|---|
+| ghidra/ApiTour.java | 26 | 자주 쓰는 Ghidra API를 한 번씩 불러 본다 (ex11 C-O0-strip shop 기준 주소) |
+| ghidra/ch26-v1/FuncReport.java | 26 | Claude Code가 처음 작성한 함수·문자열·참조 보고서 스크립트 (검토 전) |
+| ghidra/FuncReport.java | 26 | 검토 의견 세 가지를 반영한 최종본 |
+| python/check_funcreport.py | 26 | FuncReport 보고서를 nm·objdump·readelf 결과와 대조 |
+
+```bash
+mkdir -p /tmp/p26
+~/tools/ghidra_12.2_PUBLIC/support/analyzeHeadless /tmp/p26 p \
+  -import binaries/ex11-builds/B-O0/shop -deleteProject \
+  -scriptPath scripts/ghidra -postScript FuncReport.java /tmp/report.md
+python3 scripts/python/check_funcreport.py /tmp/report.md binaries/ex11-builds/B-O0/shop
+```
+
 ## 실습 환경
 
 - Windows 11 + WSL2 Ubuntu 24.04, x86-64
