@@ -18,6 +18,12 @@ G=ex03-grade/linux-x64/grade;  S=ex04-discount/linux-x64/shop
 U=ex06-customer/linux-x64/customer
 T=ex10-settlement/linux-x64-strip/settle
 V=ex07-viewer/linux-x64/catview; VS=ex07-viewer/samples
+F=ex08-filter/linux-x64/imgfilter; FS=ex08-filter/samples; FO=${TMPDIR:-/tmp}/imgfilter_test.pgm
+# 출력 이미지의 바이트 하나를 확인: <파일> <오프셋> <기대값>
+check_px() {
+    v=$(od -An -tu1 -j "$2" -N1 "$1" | tr -d " ")
+    if [ "$v" = "$3" ]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1 offset $2 = $v (expect: $3)"; fi
+}
 check $H "Hello, Ghidra!"
 check $H "Hello, WSL!" WSL
 check $C "Result: 42" 12 + 30
@@ -69,5 +75,16 @@ check $V "total   : 25290" $VS/spring.cat
 check $V "Usage:"
 check $V "Error: cannot open" $VS/none.cat
 check $V "Error: not a catalog file" $V
+check $F "after:  min=106 max=255 mean=180" $FS/scene.pgm $FO bright 40
+check $F "after:  min=35 max=255 mean=147" $FS/scene.pgm $FO contrast 150
+check $F "after:  min=1 max=189 mean=112" $FS/scene.pgm $FO invert
+check $F "after:  min=66 max=251 mean=142" $FS/scene.pgm $FO blur
+check $F "size: 16x16" $FS/ramp.pgm $FO contrast 150
+check_px $FO 56 1
+check $F "value out of range" $FS/scene.pgm $FO bright -300
+check $F "unknown operation" $FS/scene.pgm $FO sharpen
+check $F "not a P5 PGM file" $V $FO invert
+check $F "Usage:"
+rm -f $FO
 echo "passed: $pass, failed: $fail"
 [ "$fail" -eq 0 ]
