@@ -194,6 +194,19 @@ python3 scripts/verify/diff_wbill.py $B ~/work/ex32-py/wbill.py 2000 32 --edge 0
 
 원본 소스를 그대로 옮긴 기준 구현 `answers/ex12-legacy/ref_wbill.py`(diff_wbill.py 자체 검증용)와 돌연변이 검사 `answers/ex12-legacy/mutate_wbill.py`는 정답 폴더에 있습니다.
 
+## 부록 스크립트
+
+| 파일 | 부록 | 용도 |
+|---|---|---|
+| ghidra/PcodeDump.java | A | 주소 구간의 raw P-code, 디컴파일 후 High P-code, 해당 C 의사코드 줄을 파일로 출력 (Claude Code 작성) |
+
+```bash
+mkdir -p /tmp/pa
+~/tools/ghidra_12.2_PUBLIC/support/analyzeHeadless /tmp/pa p \
+  -import binaries/ex12-legacy/linux-x64-O2-strip/wbill -deleteProject \
+  -scriptPath scripts/ghidra -postScript PcodeDump.java 0x101b45 0x101b5e /tmp/pcode.txt
+```
+
 ## 실습 환경
 
 - Windows 11 + WSL2 Ubuntu 24.04, x86-64
