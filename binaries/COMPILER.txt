@@ -44,3 +44,9 @@ linux-x64/libpoint.so: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU strip 2.
   CFLAGS: -O0 -fno-stack-protector -Wall -fPIC -shared -fvisibility=hidden, -Wl,-soname,libpoint.so.2, strip --strip-unneeded
 windows-x64/point.dll: x86_64-w64-mingw32-gcc (GCC) 13-win32, MinGW-w64 11.0.1
   CFLAGS: -O0 -fno-stack-protector -Wall -shared, -Wl,--no-insert-timestamp, -s
+
+ex30-daily (30장, answers/ex30-daily/daily.c, make -C build daily):
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, Ubuntu clang version 18.1.3 (1ubuntu1), GNU strip 2.42
+linux-x64-O0-strip        gcc   -O0 -fno-stack-protector -Wall, strip
+linux-x64-O2-strip        gcc   -O2 -fno-stack-protector -Wall, strip
+linux-x64-clang-O0-strip  clang -O0 -fno-stack-protector -Wall, strip (Ghidra 12.2 점프 테이블 누락 ghidra-9996 재현용)

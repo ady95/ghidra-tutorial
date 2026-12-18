@@ -11,6 +11,8 @@
 #          linux-x64/libpoint.so(-fvisibility=hidden, SONAME libpoint.so.2), windows-x64/point.dll(MinGW-w64).
 # settle: 21장 실습용. 매출 정산 프로그램(ex10-settlement)을 심볼을 제거해 빌드(linux-x64-strip).
 # settle2: 25장 실습용. 업무 규칙을 바꾼 매출 정산 프로그램 2.0(settle_v2.c)을 같은 방식으로 빌드(linux-x64-strip-v2).
+# daily: 30장 실습용. 매장 일 마감 프로그램(ex30-daily)을 GCC -O0, GCC -O2, Clang -O0으로 빌드하고 심볼 제거.
+#        Clang -O0 빌드는 Ghidra 12.2의 점프 테이블 누락(ghidra-9996)을 일부러 재현한다.
 # builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
 #         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
 
@@ -82,6 +84,16 @@ $(OUT)/ex01-hello/windows-x64/hello.exe: $(ROOT)/answers/ex01-hello/hello.c
 $(OUT)/ex04-discount/windows-x64/shop.exe: $(ROOT)/answers/ex04-discount/shop.c
 	@mkdir -p $(@D) && $(WINCC) $(CFLAGS) -Wl,--no-insert-timestamp -o $@ $<
 
+DAILY := $(ROOT)/answers/ex30-daily/daily.c
+D30   := $(OUT)/ex30-daily
+
+daily: $(DAILY)
+	@mkdir -p $(D30)/linux-x64-O0-strip $(D30)/linux-x64-O2-strip $(D30)/linux-x64-clang-O0-strip
+	$(CC) $(CFLAGS) -o $(D30)/linux-x64-O0-strip/daily $(DAILY) && strip $(D30)/linux-x64-O0-strip/daily
+	$(CC) $(filter-out -O0,$(CFLAGS)) -O2 -o $(D30)/linux-x64-O2-strip/daily $(DAILY) && strip $(D30)/linux-x64-O2-strip/daily
+	clang $(CFLAGS) -o $(D30)/linux-x64-clang-O0-strip/daily $(DAILY) && strip $(D30)/linux-x64-clang-O0-strip/daily
+	@cd $(OUT) && sha256sum ex30-daily/*/daily
+
 SHOP := $(ROOT)/answers/ex04-discount/shop.c
 B11  := $(OUT)/ex11-builds
 ARMCC := aarch64-linux-gnu-gcc
@@ -102,4 +114,4 @@ test:
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static viewer filter library settle settle2 windows builds test clean
+.PHONY: all static viewer filter library settle settle2 daily windows builds test clean

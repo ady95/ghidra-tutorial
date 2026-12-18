@@ -39,6 +39,8 @@ ghidra-tutorial/
 
 11단계(12장)는 4단계 할인 계산기 소스를 빌드 조건 하나씩 바꿔 만든 비교 세트입니다(`binaries/ex11-builds/`). 소스는 `answers/ex04-discount/shop.c`를 그대로 씁니다.
 
+30장의 매장 일 마감 프로그램(`binaries/ex30-daily/`)은 단계 예제가 아니라 AI와 Ghidra가 틀리기 쉬운 지점을 모은 장 전용 예제입니다. 같은 소스를 GCC -O0, GCC -O2, Clang -O0으로 빌드하고 심볼을 제거했습니다(`make -C build daily`). Clang -O0 빌드는 Ghidra 12.2의 점프 테이블 누락(ghidra-9996)을 일부러 재현합니다. 판매기록 샘플 `answers/ex30-daily/sales-0612.txt`는 파일 형식을 드러내므로 정답에 둡니다.
+
 | 빌드 | 폴더 | 조건 |
 |---|---|---|
 | A | A-O0-g | 디버그 정보 포함(-g), 최적화 없음 |

@@ -22,3 +22,6 @@ bef4623b40ff291d2c11f6b56a883553b37a1338175e1cceef2d53ef41a5b42d  ex08-filter/li
 27d0f692d561de7364dd0dbdf26e057beb2ebdf565115c6601b3810c1c2a8185  ex08-filter/samples/scene.pgm
 4b69884509567abff3017bc19664c1302f07b5e11a9da777f529e5a07c1d7ba2  ex09-library/linux-x64/libpoint.so
 68309acac2f53facd18ec974e0c74796163c50e768f59b8b1b321f4823625c8b  ex09-library/windows-x64/point.dll
+3d0e1c5cced94e2fa85c91a7290b2e301be4a2611c733f61abb4f670f24edcf8  ex30-daily/linux-x64-clang-O0-strip/daily
+68706c8b2c03b19a4ed13b025f3debe7a1f15afbcd21563921a4fb1419004fdb  ex30-daily/linux-x64-O0-strip/daily
+4c91cdd14b4159aaad8eeb05fa6e1b8ef8cf95868f1b258a92fc04f451be5e6f  ex30-daily/linux-x64-O2-strip/daily

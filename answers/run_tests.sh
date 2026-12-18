@@ -101,5 +101,22 @@ for e in "version 2.3.1" "earn 123456 -> 2469" "earn 10000000 -> 50000" "redeem 
          "balance -> 50009" "format -> 18 M1001 GOLD 50,009P" "strerror 7 -> unknown error"; do
     check python3 "$e" $LP $L
 done
+# 30장 일 마감: 세 빌드가 같은 결과를 내는지 확인
+DS=../answers/ex30-daily/sales-0612.txt; DT=${TMPDIR:-/tmp}/daily_test.txt
+for b in linux-x64-O0-strip linux-x64-O2-strip linux-x64-clang-O0-strip; do
+    D=ex30-daily/$b/daily
+    for e in "lines    : 8" "receipts : 3" "total    : 47105" "supply   : 42822" "vat      : 4283" "avg      : 15702" "max      : 32000 (A1002)"; do
+        check $D "$e" $DS
+    done
+    check $D "sync: DAILY_SYNC_TOKEN not set, skipped" $DS --sync
+    check $D "unknown option" $DS --upload
+    check $D "cannot open" /nonexistent.txt
+    check $D "Usage:"
+    printf 'W X1 1 499\nW X2 1 500\n' > $DT
+    check $D "total    : 1" $DT
+    printf 'N A 1 10\n\n#\nV - 0 0\n' > $DT
+    check $D "receipts : 1" $DT
+done
+rm -f $DT
 echo "passed: $pass, failed: $fail"
 [ "$fail" -eq 0 ]
