@@ -80,6 +80,28 @@ mkdir -p /tmp/p26
 python3 scripts/python/check_funcreport.py /tmp/report.md binaries/ex11-builds/B-O0/shop
 ```
 
+`scripts/pyghidra/`는 PyGhidra(Ghidra 12.2에 들어 있는 3.2.0)로 실행하는 Python 스크립트입니다(27장). 가상 환경에 설치 폴더의 패키지를 오프라인으로 설치해 씁니다.
+
+| 파일 | 장 | 용도 |
+|---|---|---|
+| pyghidra/hello_pyghidra.py | 27 | 바이너리를 가져와 분석하고 이름 없는 함수를 출력하는 첫 예제 |
+| pyghidra/count_functions.py | 27 | Script Manager와 `pyghidraRun -H`에서 쓰는 Python GhidraScript |
+| pyghidra/ch27-v1/export_analysis.py | 27 | Claude Code가 처음 작성한 JSON·CSV 내보내기 스크립트 (짧은 문자열 수정 전) |
+| pyghidra/export_analysis.py | 27 | 명령이 참조하는 짧은 문자열을 정의하도록 고친 최종본 |
+| pyghidra/callgraph.py | 27 | 내보낸 functions.json·calls.csv로 호출 그래프(DOT·SVG·Mermaid)를 그린다 |
+| python/check_export.py | 27 | 내보낸 CSV를 nm·objdump·readelf 결과와 대조 |
+
+```bash
+python3 -m venv ~/venvs/pyghidra
+~/venvs/pyghidra/bin/python -m pip install --no-index \
+  -f ~/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/pypkg/dist pyghidra
+export GHIDRA_INSTALL_DIR=~/tools/ghidra_12.2_PUBLIC
+~/venvs/pyghidra/bin/python scripts/pyghidra/export_analysis.py \
+  binaries/ex08-filter/linux-x64/imgfilter /tmp/out-img
+python3 scripts/python/check_export.py /tmp/out-img binaries/ex08-filter/linux-x64/imgfilter
+python3 scripts/pyghidra/callgraph.py /tmp/out-img --root main
+```
+
 ## 실습 환경
 
 - Windows 11 + WSL2 Ubuntu 24.04, x86-64
