@@ -118,5 +118,15 @@ for b in linux-x64-O0-strip linux-x64-O2-strip linux-x64-clang-O0-strip; do
     check $D "receipts : 1" $DT
 done
 rm -f $DT
+# 32장 수도 요금 청구 프로그램 (12단계)
+WB=ex12-legacy/linux-x64-O2-strip/wbill; WD=ex12-legacy/data
+check $WB "file version 3, 15 customers, created 2026-10-31" list $WD/customers.dat
+check $WB "checksum OK 5a5a3b37, 15 records" check $WD/customers.dat
+check $WB "total charged 4,918,689" bill $WD/customers.dat $WD/readings-202611.txt 202611
+check $WB "10010005  H   31   16,840   11,160   5,270         0    33,070  ROLL" bill $WD/customers.dat $WD/readings-202611.txt 202611
+check $WB "total charged 4,911,079" bill $WD/customers.dat $WD/readings-202611.txt 202607
+check $WB "bad billing month 2026-11" bill $WD/customers.dat $WD/readings-202611.txt 2026-11
+check $WB "cannot open nofile.dat" list nofile.dat
+check $WB "usage: wbill list" bill
 echo "passed: $pass, failed: $fail"
 [ "$fail" -eq 0 ]

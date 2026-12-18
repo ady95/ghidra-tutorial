@@ -23,7 +23,7 @@ ghidra-tutorial/
 
 ## 실습 예제
 
-현재 1~4단계, 6~11단계 예제를 제공합니다(6단계 고객 정보 관리 프로그램은 10장과 18장, 7단계 파일 뷰어는 22장, 8단계 이미지 필터는 23장, 9단계 공유 라이브러리는 24장, 10단계 매출 정산 프로그램은 21장과 25장에서 사용). 나머지는 집필 진행에 맞춰 추가합니다. 예제의 고객 데이터는 모두 가상입니다.
+현재 1~4단계, 6~12단계 예제를 제공합니다(6단계 고객 정보 관리 프로그램은 10장과 18장, 7단계 파일 뷰어는 22장, 8단계 이미지 필터는 23장, 9단계 공유 라이브러리는 24장, 10단계 매출 정산 프로그램은 21장과 25장, 12단계 레거시 업무 시스템은 32장에서 사용). 5단계는 집필 진행에 맞춰 추가합니다. 예제의 고객 데이터는 모두 가상입니다.
 
 기본 빌드는 `binaries/exNN-*/linux-x64/`에 있습니다. 2단계 계산기는 7장 실습용으로 정적 링크하고 심볼을 제거한 빌드(`linux-x64-static/`)도 함께 제공합니다. 1단계 Hello World(9장)와 4단계 할인 계산기(11장)는 같은 소스를 MinGW-w64로 빌드한 Windows PE(`windows-x64/`)도 제공합니다.
 
@@ -40,6 +40,8 @@ ghidra-tutorial/
 11단계(12장)는 4단계 할인 계산기 소스를 빌드 조건 하나씩 바꿔 만든 비교 세트입니다(`binaries/ex11-builds/`). 소스는 `answers/ex04-discount/shop.c`를 그대로 씁니다.
 
 30장의 매장 일 마감 프로그램(`binaries/ex30-daily/`)은 단계 예제가 아니라 AI와 Ghidra가 틀리기 쉬운 지점을 모은 장 전용 예제입니다. 같은 소스를 GCC -O0, GCC -O2, Clang -O0으로 빌드하고 심볼을 제거했습니다(`make -C build daily`). Clang -O0 빌드는 Ghidra 12.2의 점프 테이블 누락(ghidra-9996)을 일부러 재현합니다. 판매기록 샘플 `answers/ex30-daily/sales-0612.txt`는 파일 형식을 드러내므로 정답에 둡니다.
+
+12단계 레거시 업무 시스템(32장)은 가상의 수도 요금 청구 프로그램 wbill입니다. "소스는 사라지고 프로그램과 데이터만 남은" 상황을 흉내 내려고 GCC -O2로 빌드하고 심볼을 제거했으며(`binaries/ex12-legacy/linux-x64-O2-strip/wbill`), 운영 중이던 고객 파일과 검침 파일(`binaries/ex12-legacy/data/`)을 함께 둡니다(`make -C build legacy`). 데이터는 모두 가상이고 `answers/ex12-legacy/mkdata.py`로 만들었습니다. 소스 `answers/ex12-legacy/wbill.c`는 32-5의 "원본 소스코드 공개" 단계 전에는 열지 마세요.
 
 | 빌드 | 폴더 | 조건 |
 |---|---|---|
@@ -176,6 +178,21 @@ python3 scripts/verify/diff_test.py $B model.py 2000 31
 ```
 
 원본 소스를 그대로 옮긴 기준 모델 `answers/ex30-daily/ref_model.py`(diff_test.py 자체 검증용)와 규칙 하나씩을 틀리게 바꾼 돌연변이 검사 `answers/ex30-daily/mutate.py`는 정답 폴더에 있습니다.
+
+## 재구현 비교 도구 (32장)
+
+| 파일 | 용도 |
+|---|---|
+| verify/diff_wbill.py | wbill 원본과 Python 재구현을 고정 경계 시험과 무작위 입력으로 실행해 종료 코드, stdout, stderr, CSV를 바이트 단위로 비교. `--edge 0.3`이면 30%를 극단 입력(부호·큰 수·긴 줄, 이상한 청구 월, 한글 이름, 깨진 머리, 잘못된 인자)으로 만듦 |
+| ghidra/WbillStructs.java | AI가 복원한 고객 파일 구조체(wbill_header, wbill_customer)를 Raw Binary로 가져온 customers.dat에 적용 |
+
+```bash
+B=binaries/ex12-legacy/linux-x64-O2-strip/wbill
+python3 scripts/verify/diff_wbill.py $B ~/work/ex32-py/wbill.py 2000 32
+python3 scripts/verify/diff_wbill.py $B ~/work/ex32-py/wbill.py 2000 32 --edge 0.3
+```
+
+원본 소스를 그대로 옮긴 기준 구현 `answers/ex12-legacy/ref_wbill.py`(diff_wbill.py 자체 검증용)와 돌연변이 검사 `answers/ex12-legacy/mutate_wbill.py`는 정답 폴더에 있습니다.
 
 ## 실습 환경
 

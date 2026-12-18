@@ -13,6 +13,7 @@
 # settle2: 25장 실습용. 업무 규칙을 바꾼 매출 정산 프로그램 2.0(settle_v2.c)을 같은 방식으로 빌드(linux-x64-strip-v2).
 # daily: 30장 실습용. 매장 일 마감 프로그램(ex30-daily)을 GCC -O0, GCC -O2, Clang -O0으로 빌드하고 심볼 제거.
 #        Clang -O0 빌드는 Ghidra 12.2의 점프 테이블 누락(ghidra-9996)을 일부러 재현한다.
+# legacy: 32장 실습용. 수도 요금 청구 프로그램(ex12-legacy)을 GCC -O2로 빌드하고 심볼 제거. 샘플 데이터는 mkdata.py로 생성(data/).
 # builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
 #         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
 
@@ -94,6 +95,15 @@ daily: $(DAILY)
 	clang $(CFLAGS) -o $(D30)/linux-x64-clang-O0-strip/daily $(DAILY) && strip $(D30)/linux-x64-clang-O0-strip/daily
 	@cd $(OUT) && sha256sum ex30-daily/*/daily
 
+LEGACY := $(ROOT)/answers/ex12-legacy
+L12    := $(OUT)/ex12-legacy
+
+legacy: $(LEGACY)/wbill.c $(LEGACY)/mkdata.py
+	@mkdir -p $(L12)/linux-x64-O2-strip
+	$(CC) $(filter-out -O0,$(CFLAGS)) -O2 -o $(L12)/linux-x64-O2-strip/wbill $(LEGACY)/wbill.c && strip $(L12)/linux-x64-O2-strip/wbill
+	python3 $(LEGACY)/mkdata.py $(L12)/data
+	@cd $(OUT) && sha256sum ex12-legacy/linux-x64-O2-strip/wbill ex12-legacy/data/*
+
 SHOP := $(ROOT)/answers/ex04-discount/shop.c
 B11  := $(OUT)/ex11-builds
 ARMCC := aarch64-linux-gnu-gcc
@@ -114,4 +124,4 @@ test:
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static viewer filter library settle settle2 daily windows builds test clean
+.PHONY: all static viewer filter library settle settle2 daily legacy windows builds test clean

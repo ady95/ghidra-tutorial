@@ -25,3 +25,6 @@ bef4623b40ff291d2c11f6b56a883553b37a1338175e1cceef2d53ef41a5b42d  ex08-filter/li
 3d0e1c5cced94e2fa85c91a7290b2e301be4a2611c733f61abb4f670f24edcf8  ex30-daily/linux-x64-clang-O0-strip/daily
 68706c8b2c03b19a4ed13b025f3debe7a1f15afbcd21563921a4fb1419004fdb  ex30-daily/linux-x64-O0-strip/daily
 4c91cdd14b4159aaad8eeb05fa6e1b8ef8cf95868f1b258a92fc04f451be5e6f  ex30-daily/linux-x64-O2-strip/daily
+e8f3868b943bb5e9e58a325a8a4dc1c81da6b9d1b9d05a498a66fce5babf5554  ex12-legacy/linux-x64-O2-strip/wbill
+eb61dc9f5fa4109294fe630c7efe8095f16b4f472f3ecb34573e077ef8a8e1cd  ex12-legacy/data/customers.dat
+f4b2de0ae55cdd918945d9a3f27fd19a9bf7912a5003a51862219dbe09388dca  ex12-legacy/data/readings-202611.txt
