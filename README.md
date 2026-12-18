@@ -11,8 +11,10 @@ ghidra-tutorial/
 ├── binaries/    분석용 바이너리 (장별·빌드 조건별), SHA256SUMS, COMPILER.txt
 ├── answers/     원본 소스코드와 검증 테스트 (정답)
 ├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트
-│   ├── ghidra/  Headless용 Ghidra Script (8장부터)
-│   └── python/  실행 중인 프로그램 관찰 등 Python 도구 (10장부터)
+│   ├── ghidra/    Headless용 Ghidra Script (8장부터)
+│   ├── python/    실행 중인 프로그램 관찰 등 Python 도구 (10장부터)
+│   ├── pyghidra/  PyGhidra 스크립트 (27장)
+│   └── headless/  Headless 일괄 분석 도구 (28장)
 └── build/       Makefile (WSL2 Ubuntu에서 make -C build test)
 ```
 
@@ -100,6 +102,34 @@ export GHIDRA_INSTALL_DIR=~/tools/ghidra_12.2_PUBLIC
   binaries/ex08-filter/linux-x64/imgfilter /tmp/out-img
 python3 scripts/python/check_export.py /tmp/out-img binaries/ex08-filter/linux-x64/imgfilter
 python3 scripts/pyghidra/callgraph.py /tmp/out-img --root main
+```
+
+28장은 Headless Analyzer로 여러 빌드를 한 번에 분석합니다. `scripts/ghidra/`의 세 스크립트는 analyzeHeadless 옵션 설명용이고, `scripts/headless/`는 Claude Code가 작성한 일괄 분석 도구입니다.
+
+| 파일 | 장 | 용도 |
+|---|---|---|
+| ghidra/BuildSummary.java | 28 | 프로그램 요약 한 줄(언어, 함수 수, 시간 초과 여부)을 출력하고 CSV에 덧붙인다 (HeadlessScript) |
+| ghidra/SetAnalysisOptions.java | 28 | -preScript로 "옵션 이름=값" 인수를 받아 분석 옵션을 바꾼다 |
+| ghidra/DumpAnalysisOptions.java | 28 | 적용된 분석 옵션 전체와 기본값 여부를 파일로 쓴다 |
+| headless/ch28-v1/ | 28 | 첫 버전: run_batch.sh, ExportBuildJson.java, compare.py (out/ 하나만 남김) |
+| headless/ch28/ | 28 | 최종본: 실행마다 runs/<실행 ID>에 결과·로그·manifest.json 보관, --option, diff_runs.py |
+
+```bash
+mkdir -p ~/work/m28/proj ~/work/m28/out
+~/tools/ghidra_12.2_PUBLIC/support/analyzeHeadless ~/work/m28/proj builds \
+  -import binaries/ex11-builds binaries/ex04-discount/windows-x64/shop.exe -recursive \
+  -scriptPath scripts/ghidra -postScript BuildSummary.java ~/work/m28/out/run.csv
+
+# 일괄 분석 도구: bins/<빌드 이름>/ 아래에 실행 파일을 두고 실행합니다.
+cp -r scripts/headless/ch28 ~/work/ex28 && mkdir -p ~/work/ex28/bins
+for b in A-O0-g B-O0 C-O0-strip D-O2 E-O3 H-arm64-O0; do
+  mkdir -p ~/work/ex28/bins/$b && cp binaries/ex11-builds/$b/shop ~/work/ex28/bins/$b/
+done
+mkdir -p ~/work/ex28/bins/F-win-x64 && cp binaries/ex04-discount/windows-x64/shop.exe ~/work/ex28/bins/F-win-x64/
+cd ~/work/ex28
+./run_batch.sh --run-id r1-default
+./run_batch.sh --run-id r2-paramid --option "Decompiler Parameter ID=true"
+./diff_runs.py runs/r1-default runs/r2-paramid
 ```
 
 ## 실습 환경
