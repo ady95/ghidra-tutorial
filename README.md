@@ -10,7 +10,7 @@
 ghidra-tutorial/
 ├── binaries/    분석용 바이너리 (장별·빌드 조건별), SHA256SUMS, COMPILER.txt
 ├── answers/     원본 소스코드와 검증 테스트 (정답)
-├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트
+├── scripts/     Ghidra Script, PyGhidra, Headless 자동화 스크립트, 검증 도구
 │   ├── ghidra/    Headless용 Ghidra Script (8장부터)
 │   ├── python/    실행 중인 프로그램 관찰 등 Python 도구 (10장부터)
 │   ├── pyghidra/  PyGhidra 스크립트 (27장)
@@ -199,12 +199,18 @@ python3 scripts/verify/diff_wbill.py $B ~/work/ex32-py/wbill.py 2000 32 --edge 0
 | 파일 | 부록 | 용도 |
 |---|---|---|
 | ghidra/PcodeDump.java | A | 주소 구간의 raw P-code, 디컴파일 후 High P-code, 해당 C 의사코드 줄을 파일로 출력 (Claude Code 작성) |
+| debug/summer.gdb | B | wbill의 적재 주소(PIE base)를 찾아 여름 요금 구간(0x101b45, 0x101b5e)에 dprintf를 걸고 EDX·EAX를 출력 |
 
 ```bash
 mkdir -p /tmp/pa
 ~/tools/ghidra_12.2_PUBLIC/support/analyzeHeadless /tmp/pa p \
   -import binaries/ex12-legacy/linux-x64-O2-strip/wbill -deleteProject \
   -scriptPath scripts/ghidra -postScript PcodeDump.java 0x101b45 0x101b5e /tmp/pcode.txt
+
+# 부록B (gdb 필요: sudo apt install gdb)
+B=binaries/ex12-legacy
+gdb -q -batch -x scripts/debug/summer.gdb --args $B/linux-x64-O2-strip/wbill \
+  bill $B/data/customers.dat $B/data/readings-202611.txt 202607
 ```
 
 ## 실습 환경
