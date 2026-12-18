@@ -158,6 +158,25 @@ cd ~/work/ex29e && ~/venvs/mcp/bin/python ~/ghidra-tutorial/agent-template/mcp/t
 
 `run_cases`는 `unshare -rnm`으로 네트워크를 끊고 작업 폴더를 읽기 전용으로 마운트한 뒤 임시 폴더에서 대상을 실행합니다. 작업 폴더 밖(홈 폴더, /tmp)의 파일 쓰기와 CPU·메모리 사용은 막지 않으므로 악성코드 실행용 격리 환경이 아닙니다.
 
+## 분석 보고서 검증 도구 (31장)
+
+`scripts/verify/`는 AI가 쓴 분석 보고서를 점검하는 도구입니다. 표준 라이브러리와 binutils(objdump)만 씁니다.
+
+| 파일 | 용도 |
+|---|---|
+| verify/tag_check.py | 보고서의 [관찰]/[추론]/[미확인] 주장을 세고, 주소 없는 주장·추측 어미가 들어간 관찰·태그 충돌을 표시 |
+| verify/addr_check.py | 보고서의 0x 주소가 명령 시작, 문자열 시작, 데이터 영역 중 어디를 가리키는지 분류 (Ghidra 기준 주소 0x100000) |
+| verify/diff_test.py | 무작위 판매기록으로 ex30-daily 바이너리와 `model.py`의 `run(text)` 결과를 비교하고, 불일치 입력을 줄여 반례로 출력 |
+
+```bash
+B=binaries/ex30-daily/linux-x64-O2-strip/daily
+python3 scripts/verify/tag_check.py report.md
+python3 scripts/verify/addr_check.py $B report.md
+python3 scripts/verify/diff_test.py $B model.py 2000 31
+```
+
+원본 소스를 그대로 옮긴 기준 모델 `answers/ex30-daily/ref_model.py`(diff_test.py 자체 검증용)와 규칙 하나씩을 틀리게 바꾼 돌연변이 검사 `answers/ex30-daily/mutate.py`는 정답 폴더에 있습니다.
+
 ## 실습 환경
 
 - Windows 11 + WSL2 Ubuntu 24.04, x86-64
