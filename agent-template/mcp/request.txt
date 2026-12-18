@@ -1,0 +1,18 @@
+역공학 분석 에이전트가 쓸 MCP 서버 re-lab을 파이썬으로 만들어 주세요. 파일은 re_lab.py 하나로 하고, 파이썬 가상환경 ~/venvs/mcp(공식 mcp 패키지 설치됨)로 실행합니다.
+
+요구 사항
+1. 전송 방식은 stdio. 작업 공간 루트는 환경 변수 RE_LAB_ROOT, 없으면 현재 폴더.
+2. 도구 run_cases(binary: str, cases: list) — 시험표의 입력으로 대상을 실행해 예측과 비교한다.
+   - binary는 작업 공간의 bins/ 아래 파일만 허용한다. 실제 경로(realpath)로 확인해 ../나 심볼릭 링크로 bins/ 밖을 가리키면 거부한다.
+   - case는 {"args": [...], "expect_stdout": "...", "expect_exit": 0} 형식. 한 번에 최대 50개.
+   - 매번 새 임시 폴더에 바이너리를 복사하고 그 폴더에서 실행한다. 작업 공간 파일을 건드리지 못하게 한다.
+   - 네트워크를 막는다: unshare -rn 으로 새 네트워크 이름공간에서 실행한다(sudo 없이 동작함).
+   - 환경 변수는 PATH, LANG=C 정도만 넘긴다. 셸을 거치지 않는다. 시간 제한 5초, 출력은 64KB까지만 읽는다.
+   - 결과는 케이스별 args, exit, stdout, 일치 여부(stdout과 exit 각각), 그리고 전체 통과 수.
+3. 도구 check_addresses(binary: str, addresses: list[str]) — 보고서의 근거 주소를 Ghidra와 독립적으로 확인한다.
+   - 같은 bins/ 제한을 적용한다. objdump(binutils)를 쓴다.
+   - 주소는 Ghidra 기준(PIE는 0x100000 더한 값)으로 받는다. ELF 헤더로 PIE(ET_DYN)인지 보고 파일 VMA로 바꾼다.
+   - 주소마다 섹션 이름, 명령 시작 주소인지 여부, 그 주소의 명령(시작이 아니면 그 주소를 포함하는 명령)을 돌려준다.
+   - 주소는 한 번에 최대 200개.
+4. 도구 설명(docstring)에 무엇을 보장하고 무엇은 보장하지 않는지 적는다.
+5. 다 만들면 bins/settle로 직접 시험하고, MCP 클라이언트(같은 SDK의 stdio 클라이언트)로 두 도구를 호출해 보는 test_client.py도 만들어 실행 결과를 보여 주세요. 시험 입력: run_cases에 ["120000","card","gold"] 한 건(예상 출력은 모르니 비워 두고 불일치가 나와도 됨), ["../../etc/passwd"] 같은 경로 탈출 시도, check_addresses에 "0x101238" 등.
