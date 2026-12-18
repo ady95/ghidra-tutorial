@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "re-lab": {
+      "command": "${HOME}/venvs/mcp/bin/python",
+      "args": ["${HOME}/ghidra-tutorial/agent-template/mcp/re_lab.py"]
+    }
+  }
+}

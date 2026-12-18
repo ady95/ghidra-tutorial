@@ -15,6 +15,7 @@ ghidra-tutorial/
 │   ├── python/    실행 중인 프로그램 관찰 등 Python 도구 (10장부터)
 │   ├── pyghidra/  PyGhidra 스크립트 (27장)
 │   └── headless/  Headless 일괄 분석 도구 (28장)
+├── agent-template/ 역공학 에이전트 작업 폴더 틀 (29장)
 └── build/       Makefile (WSL2 Ubuntu에서 make -C build test)
 ```
 
@@ -131,6 +132,29 @@ cd ~/work/ex28
 ./run_batch.sh --run-id r2-paramid --option "Decompiler Parameter ID=true"
 ./diff_runs.py runs/r1-default runs/r2-paramid
 ```
+
+## 에이전트 작업 폴더 틀 (29장)
+
+`agent-template/`은 29장에서 만든 역공학 에이전트의 설정입니다. 작업 폴더에 복사해 씁니다.
+
+| 파일 | 내용 |
+|---|---|
+| `CLAUDE.md` | 분석 지침: 작업 범위, 근거 주소와 관찰·추론·미확인 표기, 세는 규칙, 보고 형식 |
+| `.claude/skills/business-rules/` | 업무 규칙 복원 스킬(`/business-rules <바이너리>`)과 보고서 틀 |
+| `mcp/re_lab.py` | MCP 서버 re-lab. `run_cases`(시험표 실행·비교), `check_addresses`(objdump로 근거 주소 확인) |
+| `mcp/test_client.py` | MCP SDK 클라이언트로 두 도구를 호출해 보는 시험 |
+| `mcp/probe.c` | 격리 확인용 프로그램(네트워크 접속·파일 쓰기·시간 끌기 시도) |
+| `.mcp.json` | 작업 폴더에서 re-lab을 연결하는 프로젝트 범위 설정 |
+
+```bash
+python3 -m venv ~/venvs/mcp && ~/venvs/mcp/bin/pip install "mcp==2.3.0"
+mkdir -p ~/work/ex29e/bins ~/work/ex29e/reports ~/work/ex29e/tmp
+cp -r agent-template/CLAUDE.md agent-template/.claude agent-template/.mcp.json ~/work/ex29e/
+cp binaries/ex10-settlement/linux-x64-strip-v2/settle ~/work/ex29e/bins/
+cd ~/work/ex29e && ~/venvs/mcp/bin/python ~/ghidra-tutorial/agent-template/mcp/test_client.py
+```
+
+`run_cases`는 `unshare -rnm`으로 네트워크를 끊고 작업 폴더를 읽기 전용으로 마운트한 뒤 임시 폴더에서 대상을 실행합니다. 작업 폴더 밖(홈 폴더, /tmp)의 파일 쓰기와 CPU·메모리 사용은 막지 않으므로 악성코드 실행용 격리 환경이 아닙니다.
 
 ## 실습 환경
 
