@@ -128,5 +128,13 @@ check $WB "total charged 4,911,079" bill $WD/customers.dat $WD/readings-202611.t
 check $WB "bad billing month 2026-11" bill $WD/customers.dat $WD/readings-202611.txt 2026-11
 check $WB "cannot open nofile.dat" list nofile.dat
 check $WB "usage: wbill list" bill
+# 부록C 추가 연습: 5단계 CSV 통계
+K=ex05-csvstat/linux-x64/csvstat; KS=ex05-csvstat/samples
+check $K "rows 56  columns 5  skipped 1" $KS/bakery.csv
+check $K "qty            56        716        2       24     12.8     13.0" $KS/bakery.csv
+check $K "discount       56      -5500     -500        0    -98.2      0.0" $KS/bakery.csv
+check $K "score           4        330       70       90     82.5     85.0" $KS/scores.csv
+check $K "cannot open" /nonexistent.csv
+check $K "usage: csvstat" 
 echo "passed: $pass, failed: $fail"
 [ "$fail" -eq 0 ]

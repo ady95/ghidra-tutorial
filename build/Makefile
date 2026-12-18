@@ -13,6 +13,7 @@
 # settle2: 25장 실습용. 업무 규칙을 바꾼 매출 정산 프로그램 2.0(settle_v2.c)을 같은 방식으로 빌드(linux-x64-strip-v2).
 # daily: 30장 실습용. 매장 일 마감 프로그램(ex30-daily)을 GCC -O0, GCC -O2, Clang -O0으로 빌드하고 심볼 제거.
 #        Clang -O0 빌드는 Ghidra 12.2의 점프 테이블 누락(ghidra-9996)을 일부러 재현한다.
+# csvstat: 부록C 추가 연습용. 5단계 CSV 통계 프로그램(ex05-csvstat)과 샘플 CSV(samples/*.csv, answers/ex05-csvstat/mkcsv.py로 생성).
 # legacy: 32장 실습용. 수도 요금 청구 프로그램(ex12-legacy)을 GCC -O2로 빌드하고 심볼 제거. 샘플 데이터는 mkdata.py로 생성(data/).
 # builds: 12장 실습용. 할인 계산기(ex04 shop.c)를 조건 하나씩 바꿔 빌드한 비교 세트(ex11-builds).
 #         F(Windows x64)는 ex04-discount/windows-x64/shop.exe, G(Linux x64)는 B와 같다.
@@ -23,7 +24,7 @@ WINCC   := x86_64-w64-mingw32-gcc
 ROOT    := ..
 OUT     := $(ROOT)/binaries
 
-EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop ex06-customer/customer ex07-viewer/catview ex08-filter/imgfilter
+EXAMPLES := ex01-hello/hello ex02-calculator/calc ex03-grade/grade ex04-discount/shop ex05-csvstat/csvstat ex06-customer/customer ex07-viewer/catview ex08-filter/imgfilter
 
 all: $(foreach e,$(EXAMPLES),$(OUT)/$(dir $(e))linux-x64/$(notdir $(e)))
 	@cd $(OUT) && sha256sum */linux-x64*/* */windows-x64/* ex11-builds/*/* > SHA256SUMS
@@ -35,9 +36,14 @@ $(OUT)/%/linux-x64/hello: $(ROOT)/answers/%/hello.c ; @mkdir -p $(@D) && $(CC) $
 $(OUT)/%/linux-x64/calc:  $(ROOT)/answers/%/calc.c  ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/grade: $(ROOT)/answers/%/grade.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/shop:  $(ROOT)/answers/%/shop.c  ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
+$(OUT)/%/linux-x64/csvstat: $(ROOT)/answers/%/csvstat.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/customer: $(ROOT)/answers/%/customer.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/catview: $(ROOT)/answers/%/catview.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
 $(OUT)/%/linux-x64/imgfilter: $(ROOT)/answers/%/imgfilter.c ; @mkdir -p $(@D) && $(CC) $(CFLAGS) -o $@ $<
+
+csvstat: $(OUT)/ex05-csvstat/linux-x64/csvstat
+	python3 $(ROOT)/answers/ex05-csvstat/mkcsv.py $(OUT)/ex05-csvstat/samples
+	@cd $(OUT) && sha256sum ex05-csvstat/linux-x64/csvstat ex05-csvstat/samples/*
 
 viewer: $(OUT)/ex07-viewer/linux-x64/catview
 	python3 $(ROOT)/answers/ex07-viewer/mkcat.py $(OUT)/ex07-viewer/samples
@@ -124,4 +130,4 @@ test:
 clean:
 	rm -rf $(OUT)/ex*
 
-.PHONY: all static viewer filter library settle settle2 daily legacy windows builds test clean
+.PHONY: all static csvstat viewer filter library settle settle2 daily legacy windows builds test clean
